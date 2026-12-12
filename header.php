@@ -2,10 +2,10 @@
 // header.php - Top of every page: <head>, school banner, navigation bar, and flash message.
 // Set $page_title in the page BEFORE including this file.
 
-// ---- EDIT THESE to match your school ----
+
 $school_name = 'Dash-Four State University';
 $school_tag  = 'Student Attendance Management System';
-// -----------------------------------------
+
 
 $page_title = $page_title ?? 'Attendance System';
 $logged_in  = isset($_SESSION['user_id']);
