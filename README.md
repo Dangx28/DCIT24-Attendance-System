@@ -20,8 +20,8 @@ A simple Information Management final project built with **HTML, CSS, procedural
 | Role       | Username     | Password        | Notes                               |
 |------------|--------------|-----------------|-------------------------------------|
 | Instructor | `instructor` | `instructor123` | Full access, including Configure    |
-| Student    | `student1`   | `student123`    | Student ID `2024-0001` (Juan Dela Cruz) |
-| Student    | `student2`   | `student123`    | Student ID `2024-0002` (Maria Santos)   |
+| Student    | `student1`   | `student123`    | Student ID `2024-0001` (Christopher Jr. Danga) |
+| Student    | `student2`   | `student123`    | Student ID `2024-0002` (Ezekiel Becera)   |
 
 
 ## Registration
