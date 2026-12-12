@@ -1,0 +1,184 @@
+/* style.css - Shared styles for every page (formal school-portal look)
+   Colors: khaki green #6b7c3f (primary), warm tan #b08a5b (secondary), light neutral background */
+
+:root {
+    --primary: #3f657c;
+    --primary-dark: #2c435d;
+    --deep: #213b45;
+    --secondary: #5b9eb0;
+    --bg: #f4f2ec;
+    --card: #ffffff;
+    --text: #2b2e22;
+    --muted: #6f7266;
+    --border: #d9d5c7;
+    --danger: #38688f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+}
+
+a { color: var(--primary-dark); }
+
+h1, h2, .school-name, .auth-banner-text h2 { font-family: Georgia, "Times New Roman", serif; }
+h1 {
+    margin: 0 0 6px; font-size: 1.7rem; font-weight: 600; color: var(--deep);
+    padding-bottom: 8px; border-bottom: 2px solid var(--secondary);
+}
+h2 { margin: 0 0 14px; font-size: 1.15rem; font-weight: 600; color: var(--deep);
+     padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+p.muted { margin: 10px 0 18px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.center { text-align: center; }
+
+/* ---------- Top bar, school banner, navigation ---------- */
+.topbar { background: var(--deep); color: #e8e6da; font-size: 0.8rem; }
+.topbar-inner {
+    max-width: 1100px; margin: 0 auto; padding: 6px 20px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+
+.site-header { background: #fff; border-bottom: 4px solid var(--secondary); }
+.site-header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 16px 20px;
+    display: flex; align-items: center; gap: 16px;
+}
+.logo { width: 72px; height: 72px; object-fit: contain; }
+.school-name { font-size: 1.6rem; font-weight: 700; color: var(--deep); line-height: 1.2; }
+.school-tag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-top: 2px; }
+
+.mainnav { background: var(--primary); }
+.mainnav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch;
+}
+.mainnav .links { display: flex; flex-wrap: wrap; }
+.mainnav a {
+    color: #fff; text-decoration: none; padding: 12px 18px; font-size: 0.9rem;
+    letter-spacing: 0.03em; border-bottom: 4px solid transparent;
+}
+.mainnav .links a:hover { background: var(--primary-dark); }
+.mainnav .links a.active { background: var(--primary-dark); border-bottom-color: var(--secondary); }
+.user-box { display: flex; align-items: center; gap: 6px; color: #f0eee3; font-size: 0.88rem; }
+.user-box a { background: var(--secondary); padding: 6px 14px; border-bottom: 0; margin-left: 6px; }
+.user-box a:hover { background: #4a6796; }
+
+/* ---------- Layout ---------- */
+.container { max-width: 1100px; margin: 28px auto; padding: 0 20px; min-height: 60vh; }
+
+.card {
+    background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--primary);
+    border-radius: 2px; padding: 22px; margin: 20px 0;
+}
+.card.narrow { max-width: 520px; }
+details.card summary { cursor: pointer; color: var(--deep); }
+
+.footer { background: var(--deep); color: #d8d6c8; font-size: 0.85rem; margin-top: 30px; border-top: 4px solid var(--secondary); }
+.footer-inner {
+    max-width: 1100px; margin: 0 auto; padding: 20px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer strong { color: #fff; font-family: Georgia, serif; font-size: 1rem; }
+.footer-right { text-align: right; }
+
+/* ---------- Sign-in / registration layout ---------- */
+.auth-layout {
+    display: grid; grid-template-columns: 1.1fr 1fr; max-width: 920px; margin: 10px auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 2px;
+}
+.auth-banner { position: relative; min-height: 460px; background: var(--border); overflow: hidden; }
+.auth-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.auth-banner-text {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 26px 24px; color: #fff;
+    background: linear-gradient(to top, rgba(59,69,33,0.92), rgba(59,69,33,0));
+}
+.auth-banner-text h2 { margin: 0 0 4px; font-size: 1.5rem; color: #fff; border: 0; padding: 0; }
+.auth-banner-text p { margin: 0; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.auth-panel { padding: 36px 34px; }
+.auth-link { margin-top: 20px; text-align: center; font-size: 0.88rem; }
+
+/* ---------- Dashboard summary cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 20px 0; }
+.stat {
+    background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--primary);
+    border-radius: 2px; padding: 16px; display: flex; align-items: center; gap: 14px;
+}
+.stat-icon { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+.stat .num { display: block; font-family: Georgia, serif; font-size: 1.9rem; line-height: 1.1; color: var(--deep); }
+.stat .label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.stat.present { border-top-color: #4f8a3c; }
+.stat.late    { border-top-color: var(--secondary); }
+.stat.absent  { border-top-color: var(--danger); }
+
+/* ---------- Forms ---------- */
+label { display: block; margin: 14px 0 5px; font-weight: 600; font-size: 0.85rem; color: var(--deep); }
+input[type=text], input[type=password], input[type=date], input[type=time], select {
+    width: 100%; padding: 9px 10px; border: 1px solid #bfbaa8; border-radius: 2px;
+    font-size: 0.95rem; background: #fff; font-family: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--primary); outline-offset: 0; border-color: var(--primary); }
+
+.inline-form { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 16px; }
+.inline-form > div { min-width: 140px; }
+.inline-form .grow { flex: 1; min-width: 180px; }
+.inline-form label { margin-top: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block; background: var(--primary); color: #fff; border: 1px solid var(--primary-dark);
+    border-radius: 2px; padding: 9px 18px; font-size: 0.9rem; letter-spacing: 0.03em;
+    cursor: pointer; text-decoration: none; font-family: inherit;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--secondary); border-color: #4a7496; }
+.btn-secondary:hover { background: #4a6b96; }
+.btn-danger { background: var(--danger); border-color: #2d3773; }
+.btn-danger:hover { background: #2d4b73; }
+.btn-block { width: 100%; margin-top: 20px; padding: 11px; }
+.btn-small { padding: 5px 11px; font-size: 0.8rem; }
+
+/* ---------- Alerts (flash messages) ---------- */
+.alert { padding: 12px 16px; border-radius: 2px; margin-bottom: 16px; border: 1px solid; border-left-width: 5px; }
+.alert-success { background: #eef3e4; border-color: #a9c27f; color: #3f5a22; }
+.alert-error   { background: #f7e8e6; border-color: #9eb2d4; color: #2b547d; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th {
+    background: var(--primary-dark); color: #fff; text-align: left; padding: 10px 12px;
+    white-space: nowrap; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;
+}
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:nth-child(even) td { background: #faf9f5; }
+tr:hover td { background: #f0eedf; }
+td.actions, form.actions { display: flex; gap: 6px; align-items: center; }
+td.actions form { margin: 0; }
+form.actions select { width: auto; }
+
+/* ---------- Status badges ---------- */
+.badge {
+    display: inline-block; padding: 2px 9px; border: 1px solid; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.badge-present, .badge-open, .badge-active     { background: #eef3e4; border-color: #a9c27f; color: #3f5a22; }
+.badge-late                                    { background: #f7eddb; border-color: #d9b878; color: #86581a; }
+.badge-absent, .badge-dropped                  { background: #f7e8e6; border-color: #d4a29e; color: #7d2f2b; }
+.badge-excused                                 { background: #e6eef4; border-color: #9db8cc; color: #2f5170; }
+.badge-closed, .badge-inactive                 { background: #ecebe4; border-color: #bfbaa8; color: #55584d; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+    .auth-layout { grid-template-columns: 1fr; }
+    .auth-banner { min-height: 170px; }
+    .footer-right { text-align: left; }
+    .school-name { font-size: 1.25rem; }
+}
