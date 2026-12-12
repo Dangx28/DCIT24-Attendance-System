@@ -23,16 +23,6 @@ A simple Information Management final project built with **HTML, CSS, procedural
 | Student    | `student1`   | `student123`    | Student ID `2024-0001` (Juan Dela Cruz) |
 | Student    | `student2`   | `student123`    | Student ID `2024-0002` (Maria Santos)   |
 
-## Customizing the Look
-
-- **School name and tagline:** edit `$school_name` and `$school_tag` at the top of `header.php`.
-- **Placeholder images** are in the `images/` folder. Replace each file with your own image **using the same file name** (or update the path in the code):
-
-| File | Used for | Suggested size |
-|------|----------|----------------|
-| `logo.png` | School logo in the page header | 160 x 160 px |
-| `login-banner.jpg` | Campus photo on sign-in and registration pages | 900 x 700 px |
-| `icon-students.png`, `icon-sessions.png`, `icon-present.png`, `icon-late.png`, `icon-absent.png` | Dashboard summary cards | 96 x 96 px |
 
 ## Registration
 
