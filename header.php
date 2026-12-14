@@ -1,6 +1,5 @@
 <?php
-// header.php - Top of every page: <head>, school banner, navigation bar, and flash message.
-// Set $page_title in the page BEFORE including this file.
+// header.php - top of every page
 
 
 $school_name = 'Dash-Four State University';
@@ -30,7 +29,7 @@ $current    = basename($_SERVER['PHP_SELF']); // used to highlight the active li
     </div>
 </div>
 
-<!-- School banner: replace images/logo.png with your school logo -->
+<!-- School banner -->
 <header class="site-header">
     <div class="site-header-inner">
         <img src="images/logo.png" alt="School logo" class="logo">

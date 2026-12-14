@@ -131,7 +131,7 @@ $records = $sessions = $students = [];
 $edit_record = null;
 
 try {
-    // SELECT + JOIN: attendance records with student and session details
+    // SELECT + JOIN - attendance records with student and session details
     $sql = "SELECT r.record_id, r.status, r.check_in_time, r.remarks,
                    st.student_id, st.full_name, st.section,
                    s.subject_name, s.session_date
@@ -144,13 +144,13 @@ try {
     $stmt->execute($params);
     $records = $stmt->fetchAll();
 
-    // SELECT: sessions for the filter dropdown and the add form
+    // SELECT - sessions for the filter dropdown and the add form
     $stmt = $pdo->prepare('SELECT session_id, subject_name, session_date FROM attendance_sessions ORDER BY session_date DESC, start_time DESC');
     $stmt->execute();
     $sessions = $stmt->fetchAll();
 
     if ($is_instructor) {
-        // SELECT: students for the add-record dropdown
+        // SELECT - students for the add-record dropdown
         $stmt = $pdo->prepare("SELECT student_id, full_name FROM students WHERE status = 'Active' ORDER BY full_name");
         $stmt->execute();
         $students = $stmt->fetchAll();

@@ -14,7 +14,7 @@ $typed_id = ($_SESSION['role'] === 'student') ? ($_SESSION['student_id'] ?? '') 
 $open_sessions = [];
 
 try {
-    // SELECT: all Open sessions to show in the dropdown
+    // SELECT - all Open sessions to show in the dropdown
     $stmt = $pdo->prepare(
         "SELECT session_id, subject_name, session_date, start_time
          FROM attendance_sessions WHERE status = 'Open'

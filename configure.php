@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif (!in_array($status, ['Active', 'Dropped', 'Inactive'], true)) {
                 flash('error', 'Invalid student status.');
             } else {
-                // INSERT: add the student (no login account is linked)
+                // INSERT - add the student (no login account is linked)
                 $stmt = $pdo->prepare('INSERT INTO students (student_id, full_name, section, status) VALUES (?, ?, ?, ?)');
                 $stmt->execute([$student_id, $full_name, $section, $status]);
                 flash('success', 'Student added.');
@@ -100,16 +100,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// ---------- LOAD DATA ----------
+// load the data
 $sessions = $students = [];
 try {
-    // SELECT: all sessions, newest first
+    // SELECT - all sessions, newest first
     $stmt = $pdo->prepare('SELECT session_id, subject_name, session_date, start_time, end_time, status
                            FROM attendance_sessions ORDER BY session_date DESC, start_time DESC');
     $stmt->execute();
     $sessions = $stmt->fetchAll();
 
-    // SELECT: all students
+    // SELECT - all students
     $stmt = $pdo->prepare('SELECT student_id, full_name, section, status FROM students ORDER BY full_name');
     $stmt->execute();
     $students = $stmt->fetchAll();
@@ -124,7 +124,7 @@ include 'header.php';
 
 <h1>Attendance Configuration</h1>
 
-<!-- ============ SECTION A: SESSION MANAGEMENT ============ -->
+<!--SESSION MANAGEMENT -->
 <div class="card">
     <h2>Session Management</h2>
 
@@ -163,7 +163,7 @@ include 'header.php';
     </div>
 </div>
 
-<!-- ============ SECTION B: STUDENT STATUS CONFIGURATION ============ -->
+<!-- STUDENT STATUS CONFIGURATION -->
 <div class="card">
     <h2>Student Status Configuration</h2>
 

@@ -1,19 +1,16 @@
--- ============================================================
--- Student Attendance Management System - database.sql
--- Import this file in phpMyAdmin (Import tab) or run it in MySQL.
--- ============================================================
+-- contains the database to be imported in mysql
 
 CREATE DATABASE IF NOT EXISTS attendance_db
   CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE attendance_db;
 
--- Drop tables in reverse order of dependency so the script can be re-run
+-- drop tables just incase tables exist so the script can be re-imported
 DROP TABLE IF EXISTS attendance_records;
 DROP TABLE IF EXISTS attendance_sessions;
 DROP TABLE IF EXISTS students;
 DROP TABLE IF EXISTS users;
 
--- 1) USERS: login accounts (instructors and students)
+-- 1. USERS - login accounts (instructors and students)
 CREATE TABLE users (
   user_id    INT AUTO_INCREMENT PRIMARY KEY,
   username   VARCHAR(50)  NOT NULL UNIQUE,
@@ -23,7 +20,7 @@ CREATE TABLE users (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- 2) STUDENTS: student master list (user_id links to a login account, optional)
+-- 2. STUDENTS - student master list (user_id links to a login account, optional)
 CREATE TABLE students (
   student_id VARCHAR(20) PRIMARY KEY,            -- e.g. '2026-0001'
   user_id    INT NULL,
@@ -33,7 +30,7 @@ CREATE TABLE students (
   FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- 3) ATTENDANCE_SESSIONS: one row per class meeting
+-- 3. ATTENDANCE_SESSIONS - attendance session of subjects 
 CREATE TABLE attendance_sessions (
   session_id    INT AUTO_INCREMENT PRIMARY KEY,
   instructor_id INT NOT NULL,
@@ -45,7 +42,7 @@ CREATE TABLE attendance_sessions (
   FOREIGN KEY (instructor_id) REFERENCES users(user_id)
 ) ENGINE=InnoDB;
 
--- 4) ATTENDANCE_RECORDS: one row per student per session
+-- 4) ATTENDANCE_RECORDS: attendance records of students per session
 CREATE TABLE attendance_records (
   record_id     INT AUTO_INCREMENT PRIMARY KEY,
   session_id    INT NOT NULL,
@@ -59,11 +56,8 @@ CREATE TABLE attendance_records (
   UNIQUE KEY unique_checkin (session_id, student_id)
 ) ENGINE=InnoDB;
 
--- ============================================================
 -- SAMPLE DATA
--- Instructor login: instructor / instructor123
--- Student logins:   student1 / student123   and   student2 / student123
--- ============================================================
+
 INSERT INTO users (user_id, username, password, full_name, role) VALUES
 (1, 'instructor', '$2y$10$eLwJXQImVunxAOgaVzSPVO29P2Bnd2pKaA1FGCAWJFgPsPrqNJoji', 'Prof. Migueljoie Polines', 'instructor'),
 (2, 'student1',   '$2y$10$D/qcoELYxMEWzO8d94.RM..koZ5gKpKw80D.pwqb1cIWiNNJx98Li', 'Christopher Jr. Danga',      'student'),
